@@ -1,0 +1,25 @@
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">{{ profile.avatarInitials }}</span>
+      <span>{{ profile.name }}</span>
+    </a>
+
+    <nav class="footer-links">
+      @for (link of links; track link.href) {
+        <a [href]="link.href">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="footer-socials">
+      @for (social of socials; track social.label) {
+        <a [href]="social.href" [attr.aria-label]="social.label" target="_blank" rel="noopener">{{ social.label }}</a>
+      }
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ year }} {{ profile.name }}. All rights reserved.</p>
+    <a href="#home" class="back-to-top">Back to top ↑</a>
+  </div>
+</footer>

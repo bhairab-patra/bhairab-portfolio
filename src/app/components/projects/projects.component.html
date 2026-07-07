@@ -1,0 +1,28 @@
+<section id="projects" class="section projects">
+  <div class="container">
+    <div class="section-head" appScrollReveal>
+      <span class="eyebrow">Projects</span>
+      <h2 class="section-title">Selected <span class="gradient-text">work</span></h2>
+      <p class="section-subtitle">A few systems I've designed, built and operated end-to-end.</p>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.name; let i = $index) {
+        <article class="project-card card" [appScrollReveal]="i * 90">
+          <div class="project-cover" [style.background]="project.gradient">
+            <span class="project-initial">{{ project.name.charAt(0) }}</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">{{ project.name }}</h3>
+            <p class="project-desc">{{ project.description }}</p>
+            <div class="project-tags">
+              @for (tag of project.tags; track tag) {
+                <span class="project-tag">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

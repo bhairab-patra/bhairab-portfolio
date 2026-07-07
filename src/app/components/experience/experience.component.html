@@ -1,0 +1,34 @@
+<section id="experience" class="section experience">
+  <div class="container">
+    <div class="section-head" appScrollReveal>
+      <span class="eyebrow">Experience</span>
+      <h2 class="section-title">Where I've made an <span class="gradient-text">impact</span></h2>
+    </div>
+
+    <div class="timeline">
+      @for (job of experience; track job.company; let i = $index) {
+        <div class="timeline-item" [appScrollReveal]="i * 100">
+          <div class="timeline-marker">
+            <span class="timeline-dot"></span>
+            @if (!$last) { <span class="timeline-line"></span> }
+          </div>
+
+          <div class="timeline-card card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">{{ job.role }}</h3>
+                <p class="timeline-company">{{ job.company }} &middot; {{ job.location }}</p>
+              </div>
+              <span class="timeline-period">{{ job.period }}</span>
+            </div>
+            <ul class="timeline-points">
+              @for (point of job.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

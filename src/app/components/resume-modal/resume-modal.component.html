@@ -1,0 +1,41 @@
+@if (isOpen()) {
+  <div class="resume-backdrop" (click)="onBackdropClick($event)">
+    <div class="resume-dialog" role="dialog" aria-modal="true" aria-label="Resume preview">
+      <header class="resume-header">
+        <div>
+          <p class="resume-title">Resume</p>
+          <p class="resume-subtitle">{{ profile.name }} &middot; {{ profile.role }}</p>
+        </div>
+
+        <div class="resume-actions">
+          <button type="button" class="btn btn-primary btn-sm" (click)="download()" [disabled]="isDownloading()">
+            @if (isDownloading()) { Preparing... } @else { Download PDF }
+          </button>
+          <button type="button" class="icon-btn" (click)="close()" aria-label="Close resume preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div
+        class="resume-viewport"
+        (contextmenu)="preventContextMenu($event)"
+      >
+        @if (isLoading()) {
+          <div class="resume-status">
+            <span class="spinner"></span>
+            <p>Loading resume...</p>
+          </div>
+        }
+
+        @if (error()) {
+          <div class="resume-status">
+            <p>Couldn't load the preview. Try the download button instead.</p>
+          </div>
+        }
+
+        <div #viewer class="resume-pages" [class.is-hidden]="isLoading() || error()"></div>
+      </div>
+    </div>
+  </div>
+}

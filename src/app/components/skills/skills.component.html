@@ -1,0 +1,22 @@
+<section id="skills" class="section skills">
+  <div class="container">
+    <div class="section-head" appScrollReveal>
+      <span class="eyebrow">Skills</span>
+      <h2 class="section-title">Tools of the <span class="gradient-text">trade</span></h2>
+      <p class="section-subtitle">A stack shaped by a decade of building and running enterprise systems in production.</p>
+    </div>
+
+    <div class="skills-grid">
+      @for (group of skills; track group.category; let i = $index) {
+        <div class="skill-card card" [appScrollReveal]="i * 70">
+          <h3 class="skill-category">{{ group.category }}</h3>
+          <div class="skill-tags">
+            @for (item of group.items; track item) {
+              <span class="skill-tag">{{ item }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
