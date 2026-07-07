@@ -1,14 +1,23 @@
 <section id="home" class="hero">
-  <div class="hero-glow hero-glow--a"></div>
-  <div class="hero-glow hero-glow--b"></div>
   <div class="hero-grid"></div>
+
+  <div class="hero-code-bg" aria-hidden="true">
+    @for (col of codeColumns; track col) {
+      <div class="code-column">
+        @for (line of codeLines; track $index) {
+          <span class="code-line">{{ line }}</span>
+        }
+      </div>
+    }
+  </div>
 
   <div class="container hero-content">
     <p class="eyebrow" appScrollReveal>Available for new opportunities</p>
 
     <h1 class="hero-title" [appScrollReveal]="80">
-      Hi, I'm {{ profile.name }} —
-      <span class="gradient-text">{{ profile.role }}</span>
+      {{ typedPrefix() }}<span class="gradient-text">{{ typedRole() }}</span>@if (!isTypingDone()) {
+        <span class="type-cursor"></span>
+      }
     </h1>
 
     <p class="hero-tagline" [appScrollReveal]="160">{{ profile.tagline }}</p>
